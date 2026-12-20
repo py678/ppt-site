@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Philips TV · Studio light preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebebeb;font-family:Arial,Helvetica,sans-serif;color:#19202a}
+main{height:100svh;min-height:460px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,#ededed,#dedede 65%,#e9e9e9)}
+video{position:absolute;bottom:0;width:100%;height:74%;object-fit:cover;object-position:center 68%;mask-image:linear-gradient(transparent,#000 24%);z-index:-3}
+.light{position:absolute;inset:-20%;pointer-events:none;z-index:-1;background:linear-gradient(123deg,transparent 26%,rgba(255,255,255,.02) 36%,rgba(255,255,255,.48) 47%,rgba(255,255,255,.16) 55%,transparent 67%);mix-blend-mode:soft-light;animation:daylight 16s ease-in-out infinite alternate}
+.shade{position:absolute;inset:-25%;z-index:-2;pointer-events:none;background:linear-gradient(118deg,transparent 31%,rgba(71,82,100,.13) 47%,transparent 65%);animation:shadow 16s ease-in-out infinite alternate}
+.floor{position:absolute;inset:72% -20% -18%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(193,221,241,.22),transparent 58%);mix-blend-mode:screen;animation:daylight 16s ease-in-out infinite alternate}
+.ripples {
+  position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background: url("assets/studio-ripples.png") center / 840px 350px repeat;
+  opacity:.46;
+  mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000),
+    linear-gradient(0deg,#000,transparent 9%);
+  animation:ripple-drift 24s ease-in-out infinite alternate;
+}
+@keyframes ripple-drift {
+  from { background-position:50% 50% }
+  to { background-position:calc(50% + 68px) calc(50% - 24px) }
+}
+@media(max-width:700px){
+  .ripples { background-size:460px 215px; mask-image:linear-gradient(90deg,#000,transparent 17%,transparent 83%,#000),linear-gradient(0deg,#000,transparent 14%,transparent 65%,#000 110%) }
+}
+@keyframes daylight{from{transform:translateX(-26%)}to{transform:translateX(25%)}}
+@keyframes shadow{from{transform:translateX(-10%)}to{transform:translateX(23%)}}
+.paused .light,.paused .shade,.paused .floor,.paused .ripples{animation-play-state:paused}
+header{position:absolute;inset:clamp(28px,6vh,76px) 0 auto;text-align:center}
+h1{font-size:clamp(46px,4.5vw,90px);letter-spacing:-.05em;margin:0}p{font-size:clamp(18px,1.45vw,28px);margin:8px 0 18px}
+a{display:inline-block;border-radius:28px;background:#165eb9;color:white;text-decoration:none;padding:13px 24px;font-weight:700}
+button{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:44px;height:44px;border:1px solid #ffffff66;border-radius:50%;background:#233043aa;color:#fff;cursor:pointer;font-size:16px}
+@media(max-width:700px){video{height:48%;bottom:10%;object-fit:cover}header{top:11%}.floor{inset:70% -20% 0}}
+</style></head>
+<body><main><video src="assets/surf-studio.mp4" poster="assets/surf-studio.jpg" muted loop playsinline></video><div class="shade"></div><div class="light"></div><div class="floor"></div><div class="ripples" aria-hidden="true"></div>
+<header><h1>Philips TV</h1><p>See the world in a new light.</p><a href="index.html#products">Explore TVs</a></header>
+<button type="button" aria-label="Play preview">▶</button></main>
+<script>
+const film=document.querySelector('video'), toggle=document.querySelector('button'), scene=document.querySelector('main');
+function sync(){scene.classList.toggle('paused',film.paused);toggle.textContent=film.paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',film.paused?'Play preview':'Pause preview')}
+film.addEventListener('playing',sync);film.addEventListener('pause',sync);
+function play(){film.play().catch(sync)}
+toggle.onclick=()=>film.paused?play():film.pause();
+sync();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+</script></body></html>
