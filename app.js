@@ -5,6 +5,7 @@ function closeDialog(d){d.close();returnFocus?.focus()}
 $$('.close').forEach(b=>b.addEventListener('click',()=>closeDialog(b.closest('dialog'))));
 $$('dialog').forEach(d=>d.addEventListener('cancel',()=>setTimeout(()=>returnFocus?.focus(),0)));
 $$('.country-open').forEach(b=>b.addEventListener('click',()=>openDialog('#country-dialog')));
+$('.technology-link').addEventListener('click', () => openDialog('#technology-dialog'));
 $$('[data-country]').forEach(b=>b.addEventListener('click',()=>{const country=b.dataset.country;$$('.country-name').forEach(el=>el.textContent=country);try{sessionStorage.setItem('market',country)}catch(e){}closeDialog($('#country-dialog'));const menu=$('#mobile-menu');menu.hidden=true;$('.menu-open').setAttribute('aria-expanded','false');$('.menu-open').setAttribute('aria-label','Open menu');$('.menu-open').textContent='☰';const notice=$('#market-notice');notice.textContent=country+' selected. Local products, service information and links are awaiting confirmation.';notice.hidden=false;document.title='Philips TV | '+country+' — Design concept';location.href='index.html?market_changed=1'}));
 try{const country=sessionStorage.getItem('market');if(country)$$('.country-name').forEach(el=>el.textContent=country)}catch(e){}
 $$('.search-open').forEach(b=>b.addEventListener('click',()=>openDialog('#search-dialog')));
