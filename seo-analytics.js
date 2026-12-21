@@ -80,7 +80,6 @@
     const country = el.dataset.country || el.dataset.market;
     if (markets.includes(country)) { track('select_country', {target_market: country}); return; }
     if (el.matches('.hero-copy .button')) { track('select_promotion', {placement: 'hero'}); return; }
-    if (el.matches('#hero-prev,#hero-next')) { track('change_promotion', {direction: el.id === 'hero-next' ? 'next' : 'previous'}); return; }
     // Only explicitly configured retailer links qualify. Official product references are not retailers.
     if (el.matches('a[data-retailer-id][data-retailer-product-id]')) {
       const ids = (window.getTVContent?.().products || []).map(p => p.id);

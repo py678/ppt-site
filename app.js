@@ -33,22 +33,69 @@ $$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{$('#mobile-menu'
 
 
 const heroSlides = window.getTVContent().heroSlides || [];
+const hero = $('.hero');
+const heroSlider = $('#hero-slider');
+
 let currentSlide = 0;
-const picker = $('#story-picker');
-picker.hidden = heroSlides.length < 2;
-const storyButtons = heroSlides.map((slide, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.setAttribute('aria-label', 'Show story ' + (index + 1) + ': ' + slide.title + ' ' + slide.em);
-  button.addEventListener('click', () => showSlide(index));
-  picker.append(button);
-  return button;
-});
-function showSlide(i){currentSlide=(i+heroSlides.length)%heroSlides.length;document.querySelector('.hero').dataset.slideIndex=String(currentSlide);const slide=heroSlides[currentSlide];document.querySelector('.header').classList.toggle('header-light',slide.theme==='light');document.querySelector('.hero').classList.toggle('hero-light',slide.theme==='light');const heading=$('.hero h1');heading.replaceChildren(document.createTextNode(slide.title),document.createTextNode(' '));const emphasis=document.createElement('em');emphasis.textContent=slide.em;heading.append(emphasis);$('.hero-copy > p:not(.hero-note)').textContent=slide.description;const heroImage=$('.hero-photo');heroImage.alt=slide.alt;try{const source=new URL(slide.image,location.href);if(source.hostname==='eu-images.contentstack.com'){heroImage.srcset=[400,800,1180,2360].map(width=>{const u=new URL(source);u.searchParams.set('width',String(width));u.searchParams.set('height',String(Math.round(width*9/16)));return u.toString()+' '+width+'w'}).join(', ');heroImage.sizes='(max-width: 800px) 92vw, 93vw'}else{heroImage.removeAttribute('srcset');heroImage.removeAttribute('sizes')}}catch(e){heroImage.removeAttribute('srcset');heroImage.removeAttribute('sizes')}heroImage.src=slide.image;const cta=$('.hero-copy .button');cta.href=slide.ctaHref||'#products';cta.replaceChildren(document.createTextNode(slide.ctaLabel||'Explore televisions'));
-storyButtons.forEach((button, index) => {
-  button.setAttribute('aria-current', String(index === currentSlide));
-});
-$('#hero-announcement').textContent='Story '+(currentSlide+1)+' of '+heroSlides.length+': '+slide.title+' '+slide.em}$('#hero-prev').addEventListener('click',()=>showSlide(currentSlide-1));$('#hero-next').addEventListener('click',()=>showSlide(currentSlide+1));if(heroSlides.length)showSlide(0);else{document.querySelector('.hero h1').textContent='Philips TV';document.querySelector('.hero-copy > p:not(.hero-note)').textContent='Featured television content is awaiting confirmation for this market.';document.querySelector('.hero-note').textContent='Main visual awaiting confirmation.';const image=document.querySelector('.hero-photo');image.removeAttribute('srcset');image.removeAttribute('src');image.hidden=true;document.querySelector('.hero-art .asset-label').textContent='MAIN VISUAL AWAITING CONFIRMATION';document.querySelector('.hero-index>span').hidden=true}
+function showSlide(i) {
+  currentSlide = (i + heroSlides.length) % heroSlides.length;
+  const slide = heroSlides[currentSlide];
+  hero.dataset.slideIndex = String(currentSlide);
+  const emphasis = document.createElement('em');
+  emphasis.textContent = slide.em;
+  $('.hero h1').replaceChildren(slide.title + ' ', emphasis);
+  $('.hero-copy > p').textContent = slide.description;
+  $('.hero-photo').alt = slide.alt;
+  $('.hero-photo').src = slide.image;
+  const cta = $('.hero-copy .button');
+  cta.href = slide.ctaHref || '#products';
+  cta.textContent = slide.ctaLabel || 'Explore TVs';
+  // Restart the copy entrance when the story changes.
+  $('.hero-copy').getAnimations({subtree:true}).forEach(animation => {
+    if (animation.animationName === 'hero-enter') animation.currentTime = 0;
+  });
+  Array.from(heroSlider.children).forEach((button, index) => {
+    button.setAttribute('aria-current', String(index === currentSlide));
+  });
+}
+if (heroSlides.length) {
+  if (heroSlides.length > 1) {
+    heroSlider.hidden = false;
+    // Load the next photos before the first rotation.
+    for (const slide of heroSlides.slice(1)) {
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.src = slide.image;
+    }
+    let rotation;
+    function syncRotation() {
+      clearInterval(rotation);
+      if (!document.hidden) rotation = setInterval(() => showSlide(currentSlide + 1), 5000);
+    }
+    heroSlides.forEach((slide, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Slide ${index + 1} of ${heroSlides.length}, ${slide.title} ${slide.em}`);
+      button.addEventListener('click', () => {
+        if (index !== currentSlide) showSlide(index);
+        syncRotation();
+      });
+      heroSlider.append(button);
+    });
+    heroSlider.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const next = event.key === 'ArrowRight'
+        ? event.target.nextElementSibling || heroSlider.firstElementChild
+        : event.target.previousElementSibling || heroSlider.lastElementChild;
+      next.focus();
+      next.click();
+    });
+    document.addEventListener('visibilitychange', syncRotation);
+    syncRotation();
+  }
+  showSlide(0);
+} else {document.querySelector('.hero h1').textContent='Philips TV';document.querySelector('.hero-copy > p:not(.hero-note)').textContent='Featured television content is awaiting confirmation for this market.';document.querySelector('.hero-note').textContent='Main visual awaiting confirmation.';const image=document.querySelector('.hero-photo');image.removeAttribute('srcset');image.removeAttribute('src');image.hidden=true;document.querySelector('.hero-art .asset-label').textContent='MAIN VISUAL AWAITING CONFIRMATION';heroSlider.hidden=true}
 
 
 
@@ -59,8 +106,6 @@ function renderCatalog(){const filter=$('#catalog-filter').value;const size=$('#
 
 // Set data-news-mode="empty" on #news to review the no-articles state.
 function renderNewsState(){const section=$('#news');const showArticles=section.dataset.newsMode!=='empty'&&section.querySelectorAll('.news-card').length>0;section.querySelector('.news-grid').hidden=!showArticles;section.querySelector('.news-reference-note').hidden=!showArticles;section.querySelector('.news-actions').hidden=!showArticles;$('#news-empty').hidden=showArticles}renderNewsState();
-// One approved slide is displayed without carousel controls.
-if(heroSlides.length<2)document.querySelector('.carousel-controls').hidden=true;else document.querySelector('.carousel-controls').hidden=false;
 
 
 if(new URLSearchParams(location.search).has('market_changed')){const name=document.querySelector('.country-name').textContent;const notice=document.querySelector('#market-notice');notice.textContent=name+' selected. Local products, service information and links are awaiting confirmation.';notice.hidden=false}
