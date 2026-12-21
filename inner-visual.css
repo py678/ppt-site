@@ -104,3 +104,35 @@ body::before{content:"";display:block;height:7px;background:#005bc8}
  .task-form,.task-panel{padding:24px}
 }
 @media(max-width:360px){.explore-brand svg{width:98px}.explore-brand small{max-width:98px}.shared-header-controls{gap:2px}.shared-header-controls button[data-shared-open="country"]{font-size:12px;padding:0 5px}}
+
+.about-page .experience-poster img { object-fit: cover; }
+.related .event-highlights { padding: 0; }
+.explore-header nav a { white-space: nowrap; }
+@media (min-width: 801px) and (max-width: 1240px) {
+  .shared-header-controls button[data-shared-open="search"] {
+    min-width: 44px;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    border: none;
+  }
+  .shared-header-controls .search-label { display: none; }
+  .explore-header .back-home { display: none; }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .explore-header { gap: 12px; padding-inline: 2%; }
+  .explore-brand small { max-width: 104px; }
+  .explore-brand svg { width: 100px; }
+  .explore-header nav { gap: 12px; font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+  .explore-header { padding-inline: 3%; gap: 4px; }
+  .shared-header-controls { gap: 0; }
+  .shared-header-controls button[data-shared-open="country"] {
+    max-width: calc(94vw - 204px);
+    white-space: normal;
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+}

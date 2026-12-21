@@ -58,7 +58,7 @@
     track('page_view', {page_type: pageType()});
   }
   function pageType() {
-    const allowed = ['catalog', 'product', 'experience', 'news', 'article', 'home', 'warranty', 'manuals', 'service', 'contact', 'dealer', 'privacy', 'terms'];
+    const allowed = ['catalog', 'product', 'experience', 'events', 'about', 'news', 'article', 'home', 'warranty', 'manuals', 'service', 'contact', 'dealer', 'privacy', 'terms'];
     const view = new URLSearchParams(location.search).get('view');
     return page === 'index.html' ? 'homepage' : allowed.includes(view) ? view : 'other';
   }

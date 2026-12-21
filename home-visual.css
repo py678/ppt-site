@@ -57,11 +57,11 @@
 .hero h1 { font-size:clamp(52px,4.5vw,90px) }
 .hero h1 em { font:inherit }
 .hero-copy>p:not(.hero-note) { font-size:clamp(18px,1.45vw,28px); color:white; margin:6px auto 10px; line-height:1.3; max-width:none }
-.hero .button, :is(.all-tvs, .news-actions) .button {
+.hero .button, .news-actions .button {
   color:white; border:0; background:var(--blue); border-radius:40px;
   min-height:48px; padding:12px 24px; font-size:16px; font-weight:700; margin:0;
 }
-:is(.all-tvs, .news-actions) .button:hover { background:#104c99; filter:none }
+.news-actions .button:hover { background:#104c99; filter:none }
 .hero-index { position:absolute; inset:0; padding:0; z-index:3 }
 .hero-index>span,.asset-label:empty,.hero-note:empty,.news-art span:empty,.news-reference-note:empty { display:none }
 .carousel-controls { position:absolute; inset:0; pointer-events:none!important }
@@ -91,33 +91,99 @@
 }
 #story-picker button[aria-current="true"]::before { width:34px; background:#459cff }
 #story-picker button:hover::before { background:#91c8ff }
-.products { padding:20px var(--gutter) 0 }
-.product-grid { grid-template-columns:1fr 1fr; gap:20px }
-.product-card, .brand-film-cover, .story-image-frame, .news-art { border-radius:6px }
+/* Featured televisions: keep the catalogue light between the hero and brand film. */
+.products { padding:clamp(32px,4vw,60px) var(--gutter) 0; background:white; color:#061735 }
+.products-heading {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:clamp(22px,2.5vw,38px);
+}
+.products-heading h2 { font-size:clamp(32px,4.15vw,60px); letter-spacing:-.045em; font-weight:700 }
+.products-heading a, .product-card .product-detail {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; color:var(--blue); font-size:clamp(16px,1.33vw,20px);
+  line-height:1.25; font-weight:600; white-space:nowrap; text-underline-offset:4px;
+}
+.products-heading a:hover, .product-card:hover .product-detail { text-decoration:underline }
+.products-heading .round-arrow { background:none; margin:0; width:20px }
+.products-heading .round-arrow::before {
+  width:20px; height:20px;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23165eb9' stroke-width='1.4'%3E%3Cpath d='M1.5 8h12M8.8 3.2 13.6 8l-4.8 4.8'/%3E%3C/svg%3E");
+}
+.brand-film-cover, .story-image-frame, .news-art { border-radius:6px }
+.product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,1.45vw,22px) }
+.product-grid .content-pending { grid-column:1/-1 }
 .product-card {
-  position:relative; isolation:isolate; display:flex; flex-direction:column-reverse; align-items:center; justify-content:space-between;
-  background:linear-gradient(155deg,#f7f7f7,#e9e9e9); text-align:center;
+  --wash:#eef3fb; --light:#d8e6fc; --edge:#c2dafa; --tint:#e0ebff;
+  position:relative; isolation:isolate; text-align:center; border-radius:10px;
+  background:radial-gradient(ellipse at 34% 23%,var(--light),transparent 62%),
+             linear-gradient(145deg,var(--wash),var(--tint) 55%,var(--wash));
 }
-.product-card[data-product-id="55PUL7975"] { background:linear-gradient(155deg,#fafafa,#ededed) }
-.product-card[data-product-id="50PUL7875"] { background:linear-gradient(155deg,#f4f4f4,#e3e3e3) }
-.product-card[data-product-id="85PQL7456"] { background:linear-gradient(155deg,#f1f1f1,#dedede) }
-.product-card[data-product-id="65PUL6573"] { background:linear-gradient(155deg,#f7f7f7,#e8e8e8) }
-.product-art { width:100%; height:clamp(202px,22vw,280px); background:none; mix-blend-mode:multiply }
-.official-product img { position:absolute; width:54%; height:auto }
-.product-info { display:block; padding:30px 12px 0 }
-.product-info .eyebrow { color:inherit; letter-spacing:.06em; font-size:11px; font-weight:400 }
-.product-info h3 { margin:10px 0; font-size:clamp(26px,2.4vw,34px) }
-.product-info p { margin:0 auto 10px; color:inherit; font-size:16px }
-.product-actions { display:flex; justify-content:center; align-items:center; gap:28px }
-.product-actions > .product-detail, .product-actions > .product-source {
-  display:inline-flex; flex-direction:row; align-items:center; gap:5px;
-  min-height:44px; padding:0; margin:0; border:0; background:transparent;
-  color:var(--blue); font-size:16px; font-weight:400;
+.product-card[data-product-id="55PUL7975"] {
+  --packshot:85%; --wash:#f5f5ff; --light:#d8dcff; --edge:#b2a3fe; --tint:#ece7ff;
 }
-.product-actions > :hover { text-decoration:underline; text-underline-offset:3px }
-.all-tvs { display:grid; justify-content:center; justify-items:center; margin:0; padding:40px 0; background:white; gap:14px }
+.product-card[data-series="ambilight"] {
+  --wash:#fff3f9; --light:#f2d8ff; --edge:#ff8bc4; --tint:#ffead9;
+}
+.product-card[data-product-id="85PQL7456"] {
+  --wash:#f8f6f5; --light:#ede6e2; --edge:#d9bfb0; --tint:#f6eeea;
+}
+.product-card[data-series="led"] {
+  --wash:#f1f9ff; --light:#cbe3ff; --edge:#7db5f4; --tint:#e2f2ff;
+}
+/* The supplied square packshots have generous white margins on all four sides. */
+.product-art {
+  position:relative; width:100%; height:auto; aspect-ratio:1.36;
+  overflow:hidden; mix-blend-mode:multiply; border-radius:inherit;
+  mask-image:linear-gradient(black 89%,transparent 100%);
+}
+.product-art::before {
+  content:""; position:absolute; width:73%; height:58%; top:22%;
+  background:var(--edge); filter:blur(24px); opacity:.22;
+}
+.product-art::after {
+  content:""; position:absolute; width:73%; height:1.4%; bottom:12.4%;
+  background:#293552; filter:blur(4px); opacity:.22; z-index:2;
+}
+.product-art img {
+  position:absolute; width:var(--packshot,88%); height:auto; top:50%; left:50%;
+  transform:translate(-50%,-50%); z-index:1; mix-blend-mode:multiply; filter:brightness(1.08) saturate(1.15);
+}
+/* Reflect the real screen at the feet, fading out before the caption. */
+.product-art img.product-reflection {
+  top:116%; transform:translate(-50%,-50%) scaleY(-1);
+  filter:blur(7px) saturate(1.8); opacity:.35;
+  mask-image:linear-gradient(to top,transparent 17%,black 22%,transparent 32%);
+}
+.product-card[data-series="ambilight"] .product-art {
+  background:radial-gradient(ellipse at 82% 40%,#ffe1b7,transparent 48%),
+             radial-gradient(ellipse at 27% 45%,#b6dfff,transparent 50%),
+             radial-gradient(ellipse at 54% 75%,#ffbfe4,transparent 49%);
+}
+.product-info { display:block; padding:0 12px clamp(16px,1.7vw,26px) }
+.product-info h3 { font-size:clamp(23px,2.7vw,40px); font-weight:700; margin:0; line-height:1.12 }
+.product-info p { margin:8px auto 0; font-size:clamp(16px,1.45vw,21px); line-height:1.4; color:#35445b }
+.product-card .product-detail { padding:0 }
+.product-card .product-detail::after { content:""; position:absolute; inset:0; border-radius:10px }
+.product-card .product-detail:focus-visible::after { outline:3px solid var(--blue); outline-offset:3px }
+.product-card .product-detail:active { transform:none }
+.products-note { margin:clamp(20px,2.1vw,32px) auto 0; text-align:center; font-size:13px; line-height:1.5; color:#586474 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .product-art img, .product-art::before { transition:transform .38s ease,opacity .38s ease }
+  .product-card:is(:hover,:focus-within) img:first-child { transform:translate(-50%,-50%) scale(1.035) }
+  .product-card:is(:hover,:focus-within) .product-art::before { opacity:.42 }
+}
+@media(max-width:640px) {
+  .products { padding-top:22px }
+  .products-heading { margin-bottom:14px; gap:6px; flex-wrap:wrap }
+  .products-heading h2 { font-size:clamp(21px,6.5vw,32px) }
+  .products-heading a { font-size:14px; gap:3px }
+  .product-grid { grid-template-columns:1fr }
+  .product-info h3 { font-size:clamp(24px,6vw,30px) }
+  .product-info p { margin-top:5px }
+  .product-info { padding-bottom:12px }
+  .products-note { font-size:12px }
+}
 
-.all-tvs p { color:#656565; font-size:12px; margin:0 }
 /* Philips US TV stories */
 .tv-story {
   padding:0 var(--gutter) var(--space);
@@ -226,7 +292,6 @@ footer { background:var(--footer-blue); color:white; padding:60px var(--gutter) 
 @media(max-width:1050px){
   .header { padding:0 4%; gap:10px }
   .desktop-nav { gap:2vw }
-  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .hero-photo { height:var(--film-height); width:100% }
 }
 @media(max-width:800px){
@@ -242,13 +307,7 @@ footer { background:var(--footer-blue); color:white; padding:60px var(--gutter) 
     bottom:30px;
     mask-image:linear-gradient(black 94%,transparent);
   }
-  .products { padding-top:14px }
 
-  .product-grid { gap:14px }
-  .product-info { padding-top:22px }
-  .product-info h3 { font-size:24px }
-  .product-actions { gap:14px }
-  .product-art { height:24vw }
   .support-grid { grid-template-columns:1fr 1fr }
   .cookie-banner { gap:8px; padding:14px }
   .cookie-banner button { font-size:12px; padding:10px 6px; white-space:normal }
@@ -277,14 +336,9 @@ footer { background:var(--footer-blue); color:white; padding:60px var(--gutter) 
 
 }
 
-@media(max-width:640px) {
-  .product-grid { grid-template-columns:1fr }
-  .product-art { height:min(48vw,260px) }
-  .product-info h3 { font-size:28px }
-}
 @supports (animation-timeline:view()) {
   @media(prefers-reduced-motion:no-preference) {
-    .product-grid > .product-card .product-art, .news-card, .support-item {
+    .news-card, .support-item {
       animation:enter-view linear both; animation-timeline:view();
       animation-range:entry 0% entry 75%;
     }
@@ -293,7 +347,6 @@ footer { background:var(--footer-blue); color:white; padding:60px var(--gutter) 
       animation:film-depth linear both; animation-timeline:view();
       animation-range:entry 0% exit 100%;
     }
-    .product-grid > .product-card:focus-within .product-art,
     .news-card:focus-within,.support-item:focus { animation:none }
   }
 }
@@ -406,4 +459,10 @@ footer { background:var(--footer-blue); color:white; padding:60px var(--gutter) 
     background-image:linear-gradient(90deg,rgba(16,45,85,.95),rgba(16,45,85,.72)),url("assets/philips-headquarters.jpg");
     background-size:cover; background-position:center;
   }
+}
+
+.desktop-nav a { white-space: nowrap; }
+@media (max-width: 800px) {
+  .header:has(.menu-open[aria-expanded="true"]) { z-index: 6; }
+  .mobile-menu { max-height: calc(100dvh - 60px); overflow-y: auto; }
 }
