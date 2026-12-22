@@ -1,0 +1,53 @@
+#technology:not([data-design="immersive"]) { padding-inline:5% }
+.technology-card {
+  min-height:18vw; padding:2.2vw 4vw;
+  background:#edf3fb; border-radius:var(--media-radius);
+}
+.technology-card>img { mask-image:linear-gradient(90deg,black 70%,transparent) }
+.technology-card h2 { font-size:clamp(23px,9cqw,72px) }
+.technology-card p { margin:.6em 0 .15em; text-wrap:balance }
+@media(max-width:640px) {
+  .technology-card>img { height:40vw; mask-image:linear-gradient(black 68%,transparent) }
+  .technology-card .strip-copy { padding-bottom:18px }
+  .technology-card h2 { font-size:clamp(23px,9cqw,34px) }
+}
+/* Preview only. Both options reuse the heading and the technology dialog. */
+#technology[data-design="features"] .technology-card {
+  display:block; position:relative; text-align:center; padding:0; border-radius:0;
+  background:none; color:var(--ink); min-height:0;
+}
+#technology[data-design="features"] .strip-copy {
+  position:relative; width:100%; padding:0; container-type:normal;
+}
+#technology[data-design="features"] .eyebrow { justify-content:center; font-size:clamp(10px,.92vw,18px) }
+#technology[data-design="features"] .eyebrow::after { content:""; background:var(--accent); height:2px; width:2.6em }
+#technology[data-design="features"] h2 { font-size:var(--title) }
+#technology[data-design="features"] .technology-link { font-size:clamp(14px,1.15vw,22px) }
+#technology[data-design="features"] img, #technology[data-design="features"] .strip-copy>p,
+#technology:not([data-design="features"]) .tech-features { display:none }
+.tech-features {
+  display:grid; grid-template-columns:repeat(3,1fr); max-width:78vw;
+  margin:clamp(28px,2.6vw,64px) auto clamp(18px,1.8vw,38px);
+}
+.tech-features article { padding:0 2vw }
+.tech-features article+article { border-left:1px solid #ccd8e6 }
+.tech-features svg {
+  display:block; width:clamp(40px,3.4vw,72px); height:auto; color:var(--blue);
+  fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+  margin:0 auto clamp(12px,1.1vw,22px);
+}
+.tech-features h3 { font-size:clamp(18px,1.5vw,30px); margin:0; letter-spacing:-.025em }
+.tech-features p {
+  max-width:29ch; font-size:clamp(14px,1.12vw,23px); color:#465b72; line-height:1.5;
+  margin:.45em auto 0; text-wrap:balance;
+}
+@media(max-width:760px){
+  #technology[data-design="features"] { padding-block:36px 28px }
+  .tech-features { grid-template-columns:auto; max-width:420px; margin:12px auto 6px; text-align:left }
+  .tech-features article {
+    display:grid; grid-template-columns:46px 1fr; column-gap:16px; align-items:center; padding:16px 2vw;
+  }
+  .tech-features article+article { border-left:0; border-top:1px solid #d8e2ed }
+  .tech-features svg { grid-row:1/3; margin:0 auto }
+  .tech-features p { max-width:none; margin:.25em 0 0; text-wrap:pretty }
+}

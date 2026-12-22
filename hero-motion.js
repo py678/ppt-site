@@ -8,7 +8,7 @@
   let frame = 0;
   let elapsed = 0;
   let lastTime;
-  const isAurora = () => hero.dataset.slideIndex === '0';
+  const isAurora = () => hero.dataset.slideIndex === '1';
 
   // Coordinates in the 3476 × 1384 artwork. The canvas covers just the illuminated area.
   // Each section is bounded by fixed scenery. Keep the bezel and the ridge still.

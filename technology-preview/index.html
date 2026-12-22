@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Philips TV · Technology design preview</title>
+<base href="../"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home-visual.css?v=103">
+<link rel="stylesheet" href="technology-preview/variants.css">
+<style>
+.switcher{display:flex;justify-content:center;gap:6px;position:sticky;top:0;padding:10px;background:#fff;box-shadow:0 1px 9px #13274613;z-index:4}
+.switcher button{background:transparent;border:0;border-radius:30px;padding:10px 18px;color:var(--ink);font-size:14px;font-weight:600}
+.switcher button[aria-pressed=true]{color:white;background:#1d5ed7}
+.tv-story{padding-top:32px}
+.brand-actions a.film-link{font-size:clamp(13px,4.15cqw,30px)}
+@media(max-width:500px){.switcher button{font-size:12px;padding:10px}}
+</style></head><body>
+<nav class="switcher" lang="zh" aria-label="切换设计方案">
+<button data-mode="features">A · 三项亮点</button>
+<button data-mode="immersive">B · 左文右图</button>
+<button data-mode="original">原版</button>
+</nav>
+<main><section class="tv-story" id="experience" aria-labelledby="story-heading">
+  <div class="scene-heading">
+    <span class="eyebrow">Viewing experiences</span>
+    <h2 id="story-heading">Explore by scene</h2>
+  </div>
+  <div class="scenes">
+    <div role="tablist" aria-label="Choose a scene">
+      <button type="button" role="tab" id="tab-family" aria-controls="scene-family" aria-selected="true" tabindex="0">Family time</button>
+      <button type="button" role="tab" id="tab-cinema" aria-controls="scene-cinema" aria-selected="false" tabindex="-1">Movies</button>
+      <button type="button" role="tab" id="tab-sports" aria-controls="scene-sports" aria-selected="false" tabindex="-1">Sports</button>
+      <button type="button" role="tab" id="tab-gaming" aria-controls="scene-gaming" aria-selected="false" tabindex="-1">Gaming</button>
+    </div>
+    <div role="tabpanel" id="scene-family" aria-labelledby="tab-family" class="scene-panel" tabindex="0">
+      <img src="assets/scene-lifestyle.jpg" loading="eager" alt="A family watching an Ambilight TV together">
+      <div class="scene-copy">
+        <span class="eyebrow">Family entertainment</span>
+        <h3>Make room for everyone.</h3>
+        <p>Ambilight brings the colours on screen onto your walls, from family films to Saturday cartoons.</p>
+        <a class="pill" href="https://www.usa.philips.com/c-m-so/tv/ambilight" target="_blank" rel="noopener noreferrer">Discover Ambilight</a>
+      </div>
+    </div>
+    <div role="tabpanel" id="scene-cinema" aria-labelledby="tab-cinema" class="scene-panel" tabindex="0" hidden>
+      <img src="assets/scene-cinema-wide.jpg" loading="eager" alt="A viewer watching an astronaut float above Earth on a large TV">
+      <div class="scene-copy">
+        <span class="eyebrow">Cinema at home</span>
+        <h3>Take a seat in orbit.</h3>
+        <p>See the curve of the Earth and every star beyond it in rich, deep contrast.</p>
+        <a class="pill" href="https://www.usa.philips.com/c-m-so/tv/oled" target="_blank" rel="noopener noreferrer">Explore OLED</a>
+      </div>
+    </div>
+    <div role="tabpanel" id="scene-sports" aria-labelledby="tab-sports" class="scene-panel" tabindex="0" hidden>
+      <img src="assets/scene-sports-wide.jpg" loading="eager" alt="A footballer taking a shot on a large TV surrounded by green light in a spacious living room">
+      <div class="scene-copy">
+        <span class="eyebrow">Live sports</span>
+        <h3>Bring the stadium home.</h3>
+        <p>Follow every pass and feel the roar of the crowd from your sofa.</p>
+        <a class="pill" href="explore.html?view=catalog">Explore TVs</a>
+      </div>
+    </div>
+    <div role="tabpanel" id="scene-gaming" aria-labelledby="tab-gaming" class="scene-panel" tabindex="0" hidden>
+      <img src="assets/scene-gaming-wide.jpg" loading="eager" alt="A red sports car racing around a bend on a TV in a crimson-lit gaming lounge">
+      <div class="scene-copy">
+        <span class="eyebrow">Gaming</span>
+        <h3>Stay ahead of the turn.</h3>
+        <p>Follow the racing line through every bend with smooth motion on select gaming TVs.</p>
+        <a class="pill" href="https://www.usa.philips.com/c-m-so/tv/gaming-tv" target="_blank" rel="noopener noreferrer">Explore gaming TVs</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="feature-strip picture-banner" id="qled-picture" aria-labelledby="picture-heading">
+  <img src="assets/brand-facade.jpg" loading="eager" alt="Concept illustration of a glass building with a Philips sign at dusk">
+  <div class="strip-copy">
+    <span class="eyebrow">About Philips</span>
+    <h2 id="picture-heading">The Philips story</h2>
+    <p>For over 130 years, Philips has brought new ideas into the home, from the first light bulbs to the light that surrounds your TV.</p>
+    <div class="brand-actions">
+      <a class="pill" href="explore.html?view=about">Our history</a>
+      <a class="film-link" href="explore.html?view=experience#open-film">Watch the video</a>
+    </div>
+  </div>
+</section>
+<section class="technology" id="technology" aria-labelledby="technology-heading">
+  <div class="feature-strip technology-card">
+    <img src="assets/processor.jpg" loading="eager" alt="Philips P5 picture processor on a blue circuit board">
+    <div class="strip-copy">
+      <span class="eyebrow">Advanced technology</span>
+      <h2 id="technology-heading">Superior performance</h2>
+      <p>Enjoy sharper pictures, smoother motion and more immersive sound.</p>
+      <button type="button" class="technology-link" aria-haspopup="dialog" aria-controls="technology-dialog">Explore the technology <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <dialog id="technology-dialog" aria-labelledby="technology-title">
+    <div class="dialog-head">
+      <span class="eyebrow">Advanced technology</span>
+      <button class="close" aria-label="Close">×</button>
+    </div>
+    <h2 id="technology-title">Picture and sound</h2>
+    <h3>Philips P5 picture engine</h3>
+    <p>The P5 processor adjusts colour, contrast and motion to bring out details in dark scenes and keep fast action smooth.</p>
+    <h3>Dolby Atmos</h3>
+    <p>With compatible content, sound can move around you and overhead. Hear a plane pass above you or a crowd cheer from the stands.</p>
+    <small>Features vary by model and market.</small>
+  </dialog>
+</section>
+</main>
+<script src="technology-preview/choices.js"></script>
+</body></html>

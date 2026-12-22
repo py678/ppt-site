@@ -9,13 +9,16 @@
   function updatePlayback() {
     const firstSlide = hero.dataset.slideIndex === '0';
     toggle.hidden = !firstSlide || Boolean(video.error);
+    if (video.error) return;
     if (requested && visible && firstSlide && !document.hidden && !document.querySelector('dialog[open]')) {
       video.muted = true;
       video.play().catch(error => {
         if (error.name !== 'AbortError') requested = false;
+        updateButton();
       });
     } else {
       video.pause();
+      if (!firstSlide && video.currentTime) video.currentTime = 0;
     }
   }
 
@@ -24,13 +27,10 @@
     toggle.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
   }
 
-  video.addEventListener('playing', () => {
-    hero.classList.add('film-ready');
-    updateButton();
-  });
+  video.addEventListener('playing', updateButton);
   video.addEventListener('pause', updateButton);
   video.addEventListener('error', () => {
-    hero.classList.remove('film-ready');
+    video.hidden = true;
     toggle.hidden = true;
   });
   toggle.addEventListener('click', () => {

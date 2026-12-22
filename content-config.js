@@ -1,5 +1,6 @@
 // Demo content only. Shared fields apply to all markets; market fields override shared values.
 window.TV_CONTENT={shared:{heroSlides:[
+  {title:'Philips OLED+ TV',video:true,ctaLabel:'View details',ctaHref:'explore.html?view=product&id=55PUL7975'},
   {title:'Light beyond',em:'the screen.',description:'See how Ambilight brings the picture into your room.',image:'assets/hero-aurora.webp',alt:'Blue and violet auroras flow across a mountain lake on an Ambilight TV and onto the surrounding wall',ctaLabel:'Explore scenes',ctaHref:'#experience'},
   {title:'See the world',em:'in a new light.',description:'Discover the colour and detail of Philips TV.',image:'assets/hero-alpine-wide.jpg',alt:'Sunlit mountains reflected in a lake on a TV in a warm living room',ctaLabel:'Explore TVs'},
   {title:'Find your',em:'Philips TV.',description:'Compare screen sizes and find the right fit for your room.',image:'assets/hero-penthouse.jpg',alt:'A TV displaying vivid blue and pink petals against a panoramic city skyline at dusk',ctaLabel:'View all TVs',ctaHref:'explore.html?view=catalog'}

@@ -36,18 +36,27 @@ $$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{$('#mobile-menu'
 const heroSlides = window.getTVContent().heroSlides || [];
 const hero = $('.hero');
 const heroSlider = $('#hero-slider');
+const heroFilm = $('.hero-film');
 
 let currentSlide = 0;
 function showSlide(i) {
   currentSlide = (i + heroSlides.length) % heroSlides.length;
   const slide = heroSlides[currentSlide];
   hero.dataset.slideIndex = String(currentSlide);
-  const emphasis = document.createElement('em');
-  emphasis.textContent = slide.em;
-  $('.hero h1').replaceChildren(slide.title + ' ', emphasis);
-  $('.hero-copy > p').textContent = slide.description;
-  $('.hero-photo').alt = slide.alt;
-  $('.hero-photo').src = slide.image;
+  const heading = $('.hero h1');
+  heading.textContent = slide.title;
+  if (slide.em) {
+    const emphasis = document.createElement('em');
+    emphasis.textContent = slide.em;
+    heading.append(' ', emphasis);
+  }
+  const description = $('.hero-copy > p');
+  description.hidden = !slide.description;
+  description.textContent = slide.description || '';
+  if (slide.image) {
+    $('.hero-photo').alt = slide.alt;
+    $('.hero-photo').src = slide.image;
+  }
   const cta = $('.hero-copy .button');
   cta.href = slide.ctaHref || '#products';
   cta.textContent = slide.ctaLabel || 'Explore TVs';
@@ -70,13 +79,22 @@ if (heroSlides.length) {
     }
     let rotation;
     function syncRotation() {
-      clearInterval(rotation);
-      if (!document.hidden) rotation = setInterval(() => showSlide(currentSlide + 1), 5000);
+      clearTimeout(rotation);
+      if (document.hidden || (heroSlides[currentSlide].video && !heroFilm.error)) return;
+      rotation = setTimeout(advance, 5000);
     }
+    function advance() {
+      showSlide(currentSlide + 1);
+      syncRotation();
+    }
+    heroFilm.addEventListener('ended', () => {
+      if (heroSlides[currentSlide].video) advance();
+    });
+    heroFilm.addEventListener('error', syncRotation);
     heroSlides.forEach((slide, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.setAttribute('aria-label', `Slide ${index + 1} of ${heroSlides.length}, ${slide.title} ${slide.em}`);
+      button.setAttribute('aria-label', `Slide ${index + 1} of ${heroSlides.length}, ${[slide.title, slide.em].filter(Boolean).join(' ')}`);
       button.addEventListener('click', () => {
         if (index !== currentSlide) showSlide(index);
         syncRotation();
